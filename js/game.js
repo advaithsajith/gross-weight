@@ -93,7 +93,7 @@
     { o: 'There is chalk on the wall. That is Tariq’s handwriting.', i: ['chalk1'] },
     { o: 'cutting room. hurry. bring dev', from: TXT, i: ['bag'], t: [24, 26] },
     { o: 'DEV. Stop him.', i: ['dev'] },
-    { o: 'Tariq is in the rendering room. South door, down the long corridor.', i: [] },
+    { o: 'Tariq’s chalk goes on, toward rendering. Follow it.', i: [], t: [38, 36] },
     { o: 'RUN. The way you came in. Follow the chalk.', i: [], t: [7, 39] }
   ];
   function go(n) {
@@ -106,13 +106,13 @@
   function useInt(o) {
     if (o.door) { const d = o.door; if (d.locked) { say(d.locked, ''); A.rattle(0); return; } if (d.held) { d.held = false; o.hold = 0; A.bang(0.8, 0); d.want = 1; return; } d.want = d.want ? 0 : 1; A.latch(0); if (d.want) A.creak(0, 0.08); return; }
     const id = o.id;
-    if (id === 'phone') return showPaper('TARIQ’S PHONE — notes app\n\nmeat van stopped coming to the estate in march\nthen the bins behind the chippy. every night. cleaned out\nthen cats. 6 posters on our road\nmrs okafors dog thursday before last\n\nall of it is downhill from the old plant\n\ngoing in thursday before the builders start. if im not back by friday IT IS THE PLANT\n\ndont let mina come', '', () => { after(0.8, () => go(2)); say(['His phone. He’d never leave his phone.'], 'DEV'); });
+    if (id === 'phone') return showPaper('TARIQ’S PHONE — notes app\n\nmeat van stopped coming to the estate in march\nthen the bins behind the chippy. every night. cleaned out\nthen cats. 6 posters on our road\nmrs okafors dog thursday before last\n\nall of it is downhill from the old plant\n\ngoing in thursday before the builders start. if im not back by friday IT IS THE PLANT\n\ndont let mina come', '', () => { o.on = false; after(0.8, () => { if (S.step === 1) go(2); }); say(['His phone. He’d never leave his phone.'], 'DEV'); });
     if (id === 'locker9') { A.creak(0, 0.3); A.squelch(0.9); A.sting(false); lockMeat.forEach(m => m.visible = true); say(['That’s not him. That’s… that’s mince, Min. It’s moving.'], 'DEV'); say(['Tariq has his phone in my hand. So who is texting.'], ''); return go(3); }
     if (id === 'chalk1') return showPaper('Chalk, on the locker room wall. His capital Ts.\n\nT >> COOLER\n\nDONT TRUST THE PHONE\n\nIT SENDS WHAT YOU WANT TO READ', '', () => { say(['Chalk says cooler. Phone says cutting room. I know which one I believe.'], 'DEV'); go(4); });
-    if (id === 'bag') return showPaper('Tariq’s bag. A camcorder with a night setting, and his notebook.\n\nit has no hands. thats why it hasnt left\nit moves things when you arent looking but it cant carry itself\nit had a man once. a foreman. hes dead in the breaker room, i found him\nso now it wants a new one. it tried my voice on me\n\nit isnt clever yet. it copies. it doesnt think\n\nit wants something to think with', '', () => { S.hasCam = true; hint('CLICK — night vision, on Tariq’s camera.', 7); say(['Bin the phone, Min.'], 'DEV'); after(4, () => go(5)); });
+    if (id === 'bag') return showPaper('Tariq’s bag. A camcorder with a night setting, and his notebook.\n\nit has no hands. thats why it hasnt left\nit moves things when you arent looking but it cant carry itself\nit had a man once. a foreman. hes dead in the breaker room, i found him\nso now it wants a new one. it tried my voice on me\n\nit isnt clever yet. it copies. it doesnt think\n\nit wants something to think with', '', () => { S.hasCam = true; hint('CLICK — night vision, on Tariq’s camera.', 7); say(['Bin the phone, Min.'], 'DEV'); o.on = false; S.target = null; after(4, () => { if (S.step === 4) go(5); }); });
     if (id === 'dev') {
       if (Dv.mode === 'held') { Dv.mode = 'follow'; A.squelch(0.8); tendrils.forEach(m => m.visible = false); o.on = false; say(['It had my ankle. It had my ANKLE.', 'The phone brought us in here. Chalk. We follow the chalk.'], 'DEV'); return; }
-      Dv.mode = 'follow'; o.on = false; A.thump(0.6); say(['…that wasn’t her. It did her voice. It did her voice exactly.'], 'DEV'); say(['It copies. Tariq wrote that. It copies.'], ''); return after(5, () => go(6));
+      Dv.mode = 'follow'; o.on = false; A.thump(0.6); say(['…that wasn’t her. It did her voice. It did her voice exactly.'], 'DEV'); say(['It copies. Tariq wrote that. It copies.'], ''); return after(5, () => { if (S.step === 5) go(6); });
     }
   }
   function trap() { S.F.trap = true; Dv.mode = 'held'; Dv.x = c(24); Dv.z = c(26); tendrils.forEach(m => m.visible = true); A.sting(true); A.squelch(1); say(['MIN! MINA!'], 'DEV'); Dv.int.label = 'PULL HIM OUT'; Dv.int.hold = 1.6; Dv.int.on = true; objective('got one', TXT); }
@@ -155,7 +155,7 @@
   }
   function updCrawler(dt) {
     if (!Cr.on) return; Cr.t += dt; if (Math.hypot(P.x - Cr.x, P.z - Cr.z) < 1.0) return caught();
-    if ((Cr.grace -= dt) <= 0) { Cr.thinkT -= dt; if (Cr.thinkT <= 0) { Cr.thinkT = 0.25; bfs(tileOf(P.x), tileOf(P.z), dC); if (stepTo(Cr, dC, 0) === 0) { Cr.nx = P.x; Cr.nz = P.z; } } moveE(Cr, 3.5, dt); openFor(Cr); Cr.sT = (Cr.sT || 0) - dt; if (Cr.sT <= 0) { Cr.sT = 0.3; const pn = pan(Cr.x, Cr.z); A.squelch(0.5 * pn.gain * pn.gain); } }
+    if ((Cr.grace -= dt) <= 0) { Cr.thinkT -= dt; if (Cr.thinkT <= 0) { Cr.thinkT = 0.25; bfs(tileOf(P.x), tileOf(P.z), dC); if (stepTo(Cr, dC, 0) === 0) { Cr.nx = P.x; Cr.nz = P.z; } } moveE(Cr, 3.8, dt); openFor(Cr); Cr.sT = (Cr.sT || 0) - dt; if (Cr.sT <= 0) { Cr.sT = 0.3; const pn = pan(Cr.x, Cr.z); A.squelch(0.5 * pn.gain * pn.gain); } }
     const m = Cr.mesh, w = Math.sin(Cr.t * 9); m.position.set(Cr.x, Math.abs(w) * 0.06, Cr.z); m.rotation.y = Cr.yaw + Math.PI; m.scale.set(0.46 + w * 0.04, 0.46 - w * 0.05, 0.46);
     const a = HW.ambAt(Cr.x, Cr.z); m.material.uniforms.uAmb.value.set(0.07 + a[0], 0.02 + a[1], 0.02 + a[2]);
   }
