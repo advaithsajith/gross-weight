@@ -126,7 +126,7 @@
     after(26, () => { say(['two more'], 'THE LINE'); S.mode = 'play'; escape(); });
   }
   function escape() {
-    go(7); Cr.on = true; Cr.x = M.hopper.x - 1; Cr.z = M.hopper.z; Cr.grace = 4; Cr.mesh.visible = true; patches.forEach(m => m.visible = true); A.powerDown();
+    go(7); Cr.on = true; Cr.x = M.hopper.x - 1; Cr.z = M.hopper.z; Cr.grace = 4.4; Cr.mesh.visible = true; patches.forEach(m => m.visible = true); A.powerDown();
     for (const id of ['render', 'recep', 'entry']) { const d = M.doors.find(d => d.id === id); d.open = d.want = 0; d.held = true; d.int.hold = 1.1; }
     A.bang(1, 0); hint('SHIFT — run. It is holding the doors: HOLD E to force them.', 8);
     for (const m of furnaceMesh.userData.mats) m.uniforms.uEmis.value = 1.6;
@@ -155,7 +155,7 @@
   }
   function updCrawler(dt) {
     if (!Cr.on) return; Cr.t += dt; if (Math.hypot(P.x - Cr.x, P.z - Cr.z) < 1.0) return caught();
-    if ((Cr.grace -= dt) <= 0) { Cr.thinkT -= dt; if (Cr.thinkT <= 0) { Cr.thinkT = 0.25; bfs(tileOf(P.x), tileOf(P.z), dC); if (stepTo(Cr, dC, 0) === 0) { Cr.nx = P.x; Cr.nz = P.z; } } moveE(Cr, 3.8, dt); openFor(Cr); Cr.sT = (Cr.sT || 0) - dt; if (Cr.sT <= 0) { Cr.sT = 0.3; const pn = pan(Cr.x, Cr.z); A.squelch(0.5 * pn.gain * pn.gain); } }
+    if ((Cr.grace -= dt) <= 0) { Cr.thinkT -= dt; if (Cr.thinkT <= 0) { Cr.thinkT = 0.25; bfs(tileOf(P.x), tileOf(P.z), dC); if (stepTo(Cr, dC, 0) === 0) { Cr.nx = P.x; Cr.nz = P.z; } } moveE(Cr, 3.85, dt); openFor(Cr); Cr.sT = (Cr.sT || 0) - dt; if (Cr.sT <= 0) { Cr.sT = 0.3; const pn = pan(Cr.x, Cr.z); A.squelch(0.5 * pn.gain * pn.gain); } }
     const m = Cr.mesh, w = Math.sin(Cr.t * 9); m.position.set(Cr.x, Math.abs(w) * 0.06, Cr.z); m.rotation.y = Cr.yaw + Math.PI; m.scale.set(0.46 + w * 0.04, 0.46 - w * 0.05, 0.46);
     const a = HW.ambAt(Cr.x, Cr.z); m.material.uniforms.uAmb.value.set(0.07 + a[0], 0.02 + a[1], 0.02 + a[2]);
   }

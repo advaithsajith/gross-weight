@@ -21,3 +21,6 @@ One ending, saved as `hw.gross.ending`. Continues in Tare.
 - `js/game.js` is this game; engine files are copies from Live Weight.
 - Blender assets: `tools/make_kids.py` then `tools/crunch_kids.py` (Dev, and Tariq in the Shrink). The Shrink model comes from Live Weight.
 - Test hooks: `HW.dbg.begin()`, `go(0-7)`, `tp(tx, tz, yaw)`, `meet()`, `escape()`, `state()`, `HW.step(seconds)`; set `HW.dbg.S.nolock = true`. Bump `?v=` in index.html after js edits.
+
+## Windows download
+`GrossWeight-win64.exe` on the [releases page](https://github.com/advaithsajith/gross-weight/releases) runs the same game in its own window. It needs Microsoft Edge or Chrome, installs nothing, and is not code-signed, so Windows SmartScreen will ask before the first run.
